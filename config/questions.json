@@ -1,0 +1,123 @@
+[
+	{
+		"question": "Gamelan biasanya digunakan dalam acara tradisional apa?",
+		"choices": ["Upacara adat & pertunjukan seni", "Olahraga tradisional", "Perlombaan perahu", "Pesta laut"],
+		"correct_index": 0,
+		"image": "res://assets/art/environment/alat_musik/gamelan.png"
+	},
+	{
+		"question": "Angklung berasal dari daerah?",
+		"choices": ["Jawa Barat", "Bali", "Sumatera Barat", "Sulawesi Selatan"],
+		"correct_index": 0,
+		"image": "res://assets/art/environment/alat_musik/angklung.png"
+	},
+	{
+		"question": "Sasando dimainkan dengan cara?",
+		"choices": ["Dipetik", "Ditiup", "Dipukul", "Digesek"],
+		"correct_index": 0,
+		"image": "res://assets/art/environment/alat_musik/sasando.png"
+	},
+	{
+		"question": "Tifa termasuk kategori alat musik apa?",
+		"choices": ["Pukul", "Tiup", "Petik", "Gesek"],
+		"correct_index": 0,
+		"image": "res://assets/art/environment/alat_musik/tifa.png"
+	},
+	{
+		"question": "Kolintang berasal dari daerah?",
+		"choices": ["Sulawesi Utara", "Jawa Barat", "Sumatera Selatan", "Bali"],
+		"correct_index": 0,
+		"image": "res://assets/art/environment/alat_musik/kolintang.png"
+	},
+	{
+		"question": "Serunai dimainkan dengan cara?",
+		"choices": ["Ditiup", "Dipetik", "Dipukul", "Digesek"],
+		"correct_index": 0,
+		"image": "res://assets/art/environment/alat_musik/serunai.png"
+	},
+	{
+		"question": "Kecapi termasuk kategori alat musik?",
+		"choices": ["Petik", "Tiup", "Pukul", "Gesek"],
+		"correct_index": 0,
+		"image": "res://assets/art/environment/alat_musik/kecapi.png"
+	},
+	{
+		"question": "Sampek dimainkan dengan cara?",
+		"choices": ["Dipetik", "Ditiup", "Dipukul", "Digesek"],
+		"correct_index": 0,
+		"image": "res://assets/art/environment/alat_musik/sape.png"
+	},
+	{
+		"question": "Talempong berasal dari daerah?",
+		"choices": ["Sumatera Barat", "Aceh", "Sulawesi Selatan", "Bali"],
+		"correct_index": 0,
+		"image": "res://assets/art/environment/alat_musik/talempong.png"
+	},
+	{
+		"question": "Rebab dimainkan dengan cara?",
+		"choices": ["Digesek", "Dipetik", "Dipukul", "Ditiup"],
+		"correct_index": 0,
+		"image": "res://assets/art/environment/alat_musik/rebab.png"
+	},
+	{
+		"question": "Hasapi termasuk alat musik tradisional suku?",
+		"choices": ["Batak", "Dayak", "Minang", "Bugis"],
+		"correct_index": 0,
+		"image": "res://assets/art/environment/alat_musik/hasapi.png"
+	},
+	{
+		"question": "Saluang dimainkan dengan cara?",
+		"choices": ["Ditiup", "Dipetik", "Dipukul", "Digesek"],
+		"correct_index": 0,
+		"image": "res://assets/art/environment/alat_musik/saluang.png"
+	},
+	{
+		"question": "Sape berasal dari daerah?",
+		"choices": ["Kalimantan", "Jawa Tengah", "Aceh", "Papua Barat"],
+		"correct_index": 0,
+		"image": "res://assets/art/environment/alat_musik/sape.png"
+	},
+	{
+		"question": "Celempung termasuk kategori alat musik?",
+		"choices": ["Petik", "Tiup", "Pukul", "Gesek"],
+		"correct_index": 0,
+		"image": "res://assets/art/environment/alat_musik/celempung.png"
+	},
+	{
+		"question": "Foy Doa berasal dari daerah?",
+		"choices": ["NTT", "Papua", "Maluku", "Aceh"],
+		"correct_index": 0,
+		"image": "res://assets/art/environment/alat_musik/foy.png"
+	},
+	
+	{
+		"question": "Tarian apa yang berasal dari Aceh dan sering dibawakan secara berkelompok dengan gerakan cepat dan kompak?",
+		"choices": ["Tari Saman", "Tari Piring", "Tari Jaipong", "Tari Kecak"],
+		"correct_index": 0,
+		"image": "res://assets/art/environment/tarian/tari_saman.jpeg"
+	},
+	{
+		"question": "Tarian apa yang menggunakan piring sebagai properti utama dan berasal dari Sumatera Barat?",
+		"choices": ["Tari Pendet", "Tari Piring", "Tari Topeng", "Tari Legong"],
+		"correct_index": 1,
+		"image": "res://assets/art/environment/tarian/tari_piring.jpeg"
+	},
+	{
+		"question": "Tarian khas Jawa Barat yang terkenal dengan gerakan enerjik?",
+		"choices": ["Tari Gambyong", "Tari Jaipong", "Tari Serimpi", "Tari Bedhaya"],
+		"correct_index": 1,
+		"image": "res://assets/art/environment/tarian/tari_jaipong.jpeg"
+	},
+	{
+		"question": "Tarian khas Bali yang dimainkan oleh sekelompok pria dengan nyanyian dan gerakan tangan?",
+		"choices": ["Tari Barong", "Tari Kecak", "Tari Topeng", "Tari Piring"],
+		"correct_index": 1,
+		"image": "res://assets/art/environment/tarian/tari_kecak.jpeg"
+	},
+	{
+		"question": "Tarian tradisional dari Papua yang menggambarkan kegembiraan masyarakat setelah berburu?",
+		"choices": ["Tari Gantar", "Tari Perang", "Tari Yospan", "Tari Serimpi"],
+		"correct_index": 2,
+		"image": "res://assets/art/environment/tarian/tari_yospan.jpeg"
+	}
+]

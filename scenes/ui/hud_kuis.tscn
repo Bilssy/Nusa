@@ -1,9 +1,52 @@
-[gd_scene load_steps=12 format=3 uid="uid://brn513aad3otk"]
+[gd_scene load_steps=21 format=3 uid="uid://brn513aad3otk"]
 
 [ext_resource type="Texture2D" uid="uid://duhfafnujve52" path="res://assets/art/ui/hud_kuis.png" id="1_8sgcj"]
 [ext_resource type="Script" uid="uid://brr623s4dhjkj" path="res://scripts/ui/hud_kuis.gd" id="1_hdj6t"]
 [ext_resource type="Texture2D" uid="uid://dlhpdi40vfxds" path="res://assets/art/ui/button.png" id="2_5sx10"]
-[ext_resource type="PackedScene" uid="uid://6msqvpcpskt5" path="res://scenes/levels/level_kuis.tscn" id="2_j4odk"]
+[ext_resource type="Texture2D" uid="uid://g1x1tapmskg7" path="res://assets/art/ui/nusa_title.png" id="3_j4odk"]
+[ext_resource type="AudioStream" uid="uid://ciif1g4sajsd0" path="res://assets/audio/title.mp3" id="5_7xgfj"]
+[ext_resource type="AudioStream" uid="uid://cf6adqeqlej75" path="res://assets/audio/sfx/button-click.mp3" id="6_2wu20"]
+[ext_resource type="Texture2D" uid="uid://dlkglpvk1kj20" path="res://assets/art/ui/parallax/background_valley-Sheet1.png" id="7_2wu20"]
+[ext_resource type="Texture2D" uid="uid://b0d4tuu27mu8r" path="res://assets/art/ui/parallax/background_valley-Sheet2.png" id="8_tmstr"]
+[ext_resource type="Texture2D" uid="uid://bb2yy5jc2p6tp" path="res://assets/art/ui/parallax/background_valley-Sheet4.png" id="9_deehd"]
+[ext_resource type="Texture2D" uid="uid://cvyfbguuksuvh" path="res://assets/art/ui/parallax/background_valley-Sheet5.png" id="10_deehd"]
+
+[sub_resource type="Animation" id="Animation_2wu20"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/VBoxContainer/NusaTitle:custom_minimum_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(640, 256)]
+}
+
+[sub_resource type="Animation" id="Animation_7xgfj"]
+resource_name = "main_menu"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/VBoxContainer/NusaTitle:custom_minimum_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(640, 256), Vector2(576, 192)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k6mem"]
+_data = {
+&"RESET": SubResource("Animation_2wu20"),
+&"main_menu": SubResource("Animation_7xgfj")
+}
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5sx10"]
 load_path = "res://.godot/imported/button.png-3d50f247371ad264ec3fbc14aab95ed0.ctex"
@@ -40,35 +83,110 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_hdj6t")
-mulai_button = NodePath("TextureRect/MulaiButton")
-level_kuis_scenes = ExtResource("2_j4odk")
+mulai_button = NodePath("MarginContainer/MarginContainer/VBoxContainer/MainMenuPanel/MulaiButton")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_k6mem")
+}
+autoplay = "main_menu"
+
+[node name="main_menu" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_7xgfj")
+autoplay = true
+parameters/looping = true
+
+[node name="click" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_2wu20")
+volume_db = 24.0
+
+[node name="BackgroundValley-sheet1" type="Sprite2D" parent="."]
+position = Vector2(576.75, 324)
+scale = Vector2(3.60156, 3.58889)
+texture = ExtResource("7_2wu20")
+
+[node name="Parallax2D2" type="Parallax2D" parent="."]
+repeat_size = Vector2(1152, 0)
+autoscroll = Vector2(100, 0)
+
+[node name="BackgroundValley-sheet1" type="Sprite2D" parent="Parallax2D2"]
+position = Vector2(576.25, 324)
+scale = Vector2(3.59844, 3.58889)
+texture = ExtResource("8_tmstr")
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+repeat_size = Vector2(1152, 0)
+autoscroll = Vector2(100, 0)
+
+[node name="BackgroundValley-sheet4" type="Sprite2D" parent="Parallax2D"]
+position = Vector2(591, 339)
+scale = Vector2(3.69765, 3.69765)
+texture = ExtResource("9_deehd")
+
+[node name="BackgroundValley-sheet5" type="Sprite2D" parent="Parallax2D"]
+position = Vector2(579, 325)
+scale = Vector2(3.59375, 3.56667)
+texture = ExtResource("10_deehd")
+
+[node name="Parallax2D3" type="Parallax2D" parent="."]
+repeat_size = Vector2(1152, 0)
+autoscroll = Vector2(100, 0)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+alignment = 2
+
+[node name="NusaTitle" type="TextureRect" parent="MarginContainer/VBoxContainer"]
+z_index = 1
+custom_minimum_size = Vector2(640, 256)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("3_j4odk")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 256
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = -60
+
+[node name="MainMenuPanel" type="TextureRect" parent="MarginContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(768, 384)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+texture = ExtResource("1_8sgcj")
+
+[node name="MulaiButton" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer/MainMenuPanel"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -464.0
-offset_top = -250.0
-offset_right = 464.0
-offset_bottom = 250.0
+offset_left = -130.0
+offset_top = -24.0
+offset_right = 102.0
+offset_bottom = 65.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_8sgcj")
-
-[node name="MulaiButton" type="Button" parent="TextureRect"]
-layout_mode = 0
-offset_left = 325.0
-offset_top = 200.0
-offset_right = 557.0
-offset_bottom = 289.0
 theme_override_styles/hover = SubResource("StyleBoxTexture_hdj6t")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_vfod2")
 theme_override_styles/normal = SubResource("StyleBoxTexture_hdj6t")
 
-[node name="BantuanButton" type="Button" parent="TextureRect"]
+[node name="BantuanButton" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer/MainMenuPanel"]
+visible = false
 layout_mode = 0
 offset_left = 279.0
 offset_top = 310.0
@@ -78,7 +196,8 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_j4odk")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_7xgfj")
 theme_override_styles/normal = SubResource("StyleBoxTexture_2wu20")
 
-[node name="KeluarButton" type="Button" parent="TextureRect"]
+[node name="KeluarButton" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer/MainMenuPanel"]
+visible = false
 layout_mode = 0
 offset_left = 684.0
 offset_top = 138.0
@@ -88,4 +207,4 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_5sx10")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_5sx10")
 theme_override_styles/normal = SubResource("StyleBoxTexture_5sx10")
 
-[connection signal="pressed" from="TextureRect/MulaiButton" to="." method="_on_mulai_button_pressed"]
+[connection signal="pressed" from="MarginContainer/MarginContainer/VBoxContainer/MainMenuPanel/MulaiButton" to="." method="_on_mulai_button_pressed"]

@@ -1,28 +1,103 @@
-[gd_scene load_steps=4 format=3 uid="uid://6msqvpcpskt5"]
+[gd_scene load_steps=20 format=3 uid="uid://6msqvpcpskt5"]
 
 [ext_resource type="Texture2D" uid="uid://cb1dv7b6ofx3" path="res://assets/art/ui/peta_indonesia.png" id="1_0pqlp"]
 [ext_resource type="Texture2D" uid="uid://cd1nc78hk8xo3" path="res://assets/art/ui/background_peta_indonesia.png" id="1_4u7iw"]
 [ext_resource type="Texture2D" uid="uid://b6tq74l2m7sqw" path="res://assets/art/ui/kuis_page.png" id="1_f3n68"]
+[ext_resource type="Script" uid="uid://dsjo6nyjywosn" path="res://scripts/ui/level_kuis.gd" id="1_p83hy"]
+[ext_resource type="FontFile" uid="uid://dbob42vd413ne" path="res://assets/fonts/press-start/prstart.ttf" id="5_1l4ps"]
+[ext_resource type="Texture2D" uid="uid://dlhpdi40vfxds" path="res://assets/art/ui/button.png" id="5_u2egb"]
+[ext_resource type="Texture2D" uid="uid://dsovl7fj4vmjk" path="res://assets/art/ui/sasando.png" id="6_3gm2x"]
+[ext_resource type="FontFile" uid="uid://dqiawopp828xj" path="res://assets/fonts/press-start/prstartk.ttf" id="6_p83hy"]
+[ext_resource type="AudioStream" uid="uid://cf6adqeqlej75" path="res://assets/audio/sfx/button-click.mp3" id="9_k02tb"]
+[ext_resource type="AudioStream" uid="uid://co68p4i0wrc3w" path="res://assets/audio/game over.mp3" id="10_s7h5b"]
+[ext_resource type="AudioStream" uid="uid://bl3xkfkjblhjy" path="res://assets/audio/suburbs3.mp3" id="11_wch23"]
 
-[node name="Node2D" type="Node2D"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k02tb"]
+texture = ExtResource("5_u2egb")
+region_rect = Rect2(259, 2, 26, 26)
 
-[node name="TextureRect2" type="TextureRect" parent="."]
-offset_left = -70.0
-offset_top = 5.0
-offset_right = 1256.0
-offset_bottom = 668.0
-texture = ExtResource("1_4u7iw")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p83hy"]
+texture = ExtResource("5_u2egb")
+region_rect = Rect2(261, 4, 22, 22)
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2u666"]
+texture = ExtResource("5_u2egb")
+region_rect = Rect2(192, 46, 128, 34)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s7h5b"]
+texture = ExtResource("5_u2egb")
+region_rect = Rect2(387, 3, 26, 26)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3gm2x"]
+texture = ExtResource("5_u2egb")
+region_rect = Rect2(389, 5, 22, 22)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3gm2x"]
+paragraph_spacing = 2.0
+font = ExtResource("6_p83hy")
+font_size = 26
+shadow_color = Color(0, 0, 0, 0.8)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u2egb"]
+texture = ExtResource("5_u2egb")
+texture_margin_left = 19.0
+texture_margin_top = 26.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+region_rect = Rect2(84, 32, 74, 48)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vn2cn"]
+texture = ExtResource("5_u2egb")
+texture_margin_left = 22.0
+texture_margin_top = 17.0
+texture_margin_right = 18.0
+texture_margin_bottom = 21.0
+region_rect = Rect2(1, 32, 78, 48)
+
+[node name="Node2D" type="Control" node_paths=PackedStringArray("select_button1", "select_button2", "select_button3", "select_button4", "question_label", "kuis_timer", "images")]
+layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 29.0
-offset_top = 59.0
-offset_right = 1128.0
-offset_bottom = 609.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p83hy")
+select_button1 = NodePath("MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/AnswerContainer/SelectButton1")
+select_button2 = NodePath("MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/AnswerContainer/SelectButton2")
+select_button3 = NodePath("MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/AnswerContainer/SelectButton3")
+select_button4 = NodePath("MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/AnswerContainer/SelectButton4")
+question_label = NodePath("MarginContainer/VBoxContainer/MarginContainer/NinePatchRect/MarginContainer/QuestionLabel")
+kuis_timer = NodePath("MarginContainer/VBoxContainer/HBoxContainer/TimerLabel")
+images = NodePath("MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/GambarContainer/MarginContainer/NinePatchRect/Image")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -663.0
+offset_top = -331.5
+offset_right = 663.0
+offset_bottom = 331.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_4u7iw")
+
+[node name="BackgroundImge" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -549.5
+offset_top = -275.0
+offset_right = 549.5
+offset_bottom = 275.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
@@ -30,6 +105,7 @@ texture = ExtResource("1_0pqlp")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="."]
 visible = false
+layout_mode = 0
 offset_left = 100.0
 offset_top = 357.0
 offset_right = 673.0
@@ -41,3 +117,214 @@ patch_margin_top = 3
 patch_margin_right = 6
 patch_margin_bottom = 3
 axis_stretch_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -550.0
+offset_top = -308.0
+offset_right = 550.0
+offset_bottom = 308.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = -10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+custom_minimum_size = Vector2(1100, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxTexture_k02tb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_k02tb")
+theme_override_styles/normal = SubResource("StyleBoxTexture_p83hy")
+
+[node name="TimerLabel" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(128, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.471444, 0.0954622, 0.140252, 1)
+theme_override_fonts/font = ExtResource("5_1l4ps")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2u666")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2u666")
+theme_override_styles/normal = SubResource("StyleBoxTexture_2u666")
+text = "0:8"
+
+[node name="Reset" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+theme_override_styles/hover = SubResource("StyleBoxTexture_s7h5b")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_s7h5b")
+theme_override_styles/normal = SubResource("StyleBoxTexture_3gm2x")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+visible = false
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_top = -10
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer/VBoxContainer/MarginContainer"]
+self_modulate = Color(1, 1, 1, 0.847059)
+custom_minimum_size = Vector2(300, 220)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("1_f3n68")
+region_rect = Rect2(0, 48, 113, 112)
+patch_margin_left = 22
+patch_margin_top = 10
+patch_margin_right = 22
+patch_margin_bottom = 11
+axis_stretch_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/MarginContainer/NinePatchRect"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -108.0
+offset_bottom = 108.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+
+[node name="QuestionLabel" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/NinePatchRect/MarginContainer"]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_p83hy")
+theme_override_font_sizes/font_size = 26
+text = "a"
+label_settings = SubResource("LabelSettings_3gm2x")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_right = 60
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="GambarContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/GambarContainer"]
+layout_mode = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/GambarContainer/MarginContainer"]
+self_modulate = Color(1, 1, 1, 0.658824)
+custom_minimum_size = Vector2(320, 320)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_f3n68")
+region_rect = Rect2(96, 0, 32, 32)
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+axis_stretch_horizontal = 1
+
+[node name="Image" type="TextureRect" parent="MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/GambarContainer/MarginContainer/NinePatchRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -129.5
+offset_top = -97.0
+offset_right = 129.5
+offset_bottom = 97.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_3gm2x")
+
+[node name="AnswerContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="SelectButton1" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/AnswerContainer"]
+custom_minimum_size = Vector2(512, 32)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_p83hy")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/hover = SubResource("StyleBoxTexture_u2egb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_u2egb")
+theme_override_styles/normal = SubResource("StyleBoxTexture_vn2cn")
+text = "a select Abancdung"
+
+[node name="SelectButton2" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/AnswerContainer"]
+custom_minimum_size = Vector2(512, 32)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_p83hy")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/hover = SubResource("StyleBoxTexture_u2egb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_u2egb")
+theme_override_styles/normal = SubResource("StyleBoxTexture_vn2cn")
+text = "a select Abancdung"
+
+[node name="SelectButton3" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/AnswerContainer"]
+custom_minimum_size = Vector2(512, 10)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_p83hy")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/hover = SubResource("StyleBoxTexture_u2egb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_u2egb")
+theme_override_styles/normal = SubResource("StyleBoxTexture_vn2cn")
+text = "a select Abancdung"
+
+[node name="SelectButton4" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/AnswerContainer"]
+custom_minimum_size = Vector2(512, 32)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_p83hy")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/hover = SubResource("StyleBoxTexture_u2egb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_u2egb")
+theme_override_styles/normal = SubResource("StyleBoxTexture_vn2cn")
+text = "a select Abancdung"
+
+[node name="Click" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_k02tb")
+volume_db = 24.0
+
+[node name="GameOver" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_s7h5b")
+volume_db = 24.0
+
+[node name="BackSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_wch23")
+autoplay = true
+parameters/looping = true
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Reset" to="." method="_on_reset_pressed"]
